@@ -74,3 +74,15 @@
 
 3\. Test, cutover, rollback plan
 
+## Results
+
+- Migrated WordPress (Apache/PHP) from a VirtualBox VM to EC2 (t3.micro) and MySQL to RDS (db.t3.micro, MySQL 8.4)
+- Infrastructure deployed with Terraform: VPC, public/private subnets, security groups, EC2, RDS
+- Database sits in private subnets and accepts connections only from the app security group
+- Data moved: database dump about 1.3 MB, WordPress files archive about 42 MB
+- Verified after cutover: <number> published posts (same as on-prem), media image displays, pages load, admin login works
+- Duration: <about X hours> from first terraform apply to a working site
+- Lessons learned:
+  - Terraform variables must be updated before apply, otherwise the placeholder password is used
+  - WordPress stores its site URL in the database, so the dump must be edited before restore
+  - RDS MySQL 8.0 triggers paid Extended Support, so 8.4 was used
